@@ -1,8 +1,8 @@
 import java.util.Scanner;
 
-public class AutoKeyCipher {
+public class VigenereCipher {
 
-    public static String encryptionAutoKey(char[] plainText, char[] key, int n)
+    public static String encryption(char[] plainText, char[] key, int n)
     {
         String cipherText="";
         for(int i=0;i<plainText.length;i++)
@@ -16,7 +16,7 @@ public class AutoKeyCipher {
         return cipherText;
     }
 
-    public static String decryptionAutoKey(char[] cipherText, char[] key, int n)
+    public static String decryption(char[] cipherText, char[] key, int n)
     {
         String plainText = "";
         for(int i=0;i<cipherText.length;i++)
@@ -44,22 +44,22 @@ public class AutoKeyCipher {
         int n=26;
         String p, k, c;
 
-        System.out.println("Enter the plain text (AutoKey)");
+        System.out.println("Enter the plain text");
         p=scanner.nextLine();
-
-        System.out.println("Enter the Total Key (AutoKey)");
+        
+        System.out.println("Enter the Key");
         k=scanner.nextLine();
-
+        
         char[] pchar=p.toCharArray();
         char[] kchar=k.toCharArray();
-
-        System.out.println("Cipher text: "+encryptionAutoKey(pchar, kchar, n));
         
-        System.out.println("Enter the Cipher text (AutoKey)");
+        System.out.println("Cipher text: "+encryption(pchar, kchar, n));
+        
+        System.out.println("Enter the Cipher text");
         c=scanner.nextLine();
         
         char[] cchar=c.toCharArray();
-        System.out.println("Plain text: "+decryptionAutoKey(cchar, kchar, n));
+        System.out.println("Plain text: "+decryption(cchar, kchar, n));
         
         scanner.close();
     }
